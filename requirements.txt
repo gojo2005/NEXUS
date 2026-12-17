@@ -1,0 +1,75 @@
+# =========================
+# Backend and API
+# =========================
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+python-multipart
+
+# =========================
+# LLM and Agent Orchestration
+# =========================
+langchain
+langchain-core
+langchain-community
+langgraph
+langchain-groq
+langchain-google-genai
+
+# =========================
+# Environment Configuration
+# =========================
+python-dotenv
+
+# =========================
+# HTTP and Web Communication
+# =========================
+httpx
+requests
+
+# =========================
+# Research Tools
+# =========================
+wikipedia
+arxiv
+ddgs
+beautifulsoup4
+
+# =========================
+# Frontend
+# =========================
+streamlit
+
+# =========================
+# Testing
+# =========================
+pytest
+pytest-asyncio
+
+# =========================
+# Advanced RAG and Retrieval
+# =========================
+qdrant-client
+sentence-transformers
+rank-bm25
+
+# =========================
+# Multimodal Document Processing
+# =========================
+pymupdf
+pandas
+pillow
+tabulate
+# =========================
+# Optical Character Recognition
+# =========================
+paddlepaddle
+paddleocr
+
+
+
+langgraph-checkpoint-sqlite
+
+# Research report export
+reportlab>=5.1.3

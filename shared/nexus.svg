@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <title>NEXUS</title>
+  <defs>
+    <linearGradient id="link" x1="10" y1="70" x2="86" y2="26" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9662ff"/>
+      <stop offset=".42" stop-color="#b197ff"/>
+      <stop offset=".73" stop-color="#55cfff"/>
+      <stop offset="1" stop-color="#42f6e4"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="94" height="94" rx="23" fill="#10142e"/>
+  <path d="M18 74L26 22L70 74L78 22" fill="none" stroke="url(#link)" stroke-width="11" stroke-linejoin="round"/>
+  <g stroke="#10142e" stroke-width="3">
+    <circle cx="18" cy="74" r="9" fill="#976bff"/>
+    <circle cx="78" cy="22" r="9" fill="#42f6e4"/>
+    <circle cx="48" cy="48" r="9" fill="#eefaff"/>
+  </g>
+  <path d="M14 50L18 24L8 36M82 46L78 72L88 60" fill="none" stroke="url(#link)" stroke-width="3" stroke-linejoin="round"/>
+</svg>

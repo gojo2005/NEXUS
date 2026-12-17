@@ -1,0 +1,58 @@
+# Virtual environments
+venv/
+.venv/
+
+# API keys and environment variables
+.env
+.env.*
+!.env.example
+
+# Python compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter notebooks
+.ipynb_checkpoints/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# User-uploaded and generated data
+data/documents/
+data/images/
+data/tables/
+data/reports/
+data/vector_store/
+data/database/
+
+# Model cache
+.cache/
+models/
+
+# Logs
+*.log
+logs/
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+build/
+dist/
+*.egg-info/

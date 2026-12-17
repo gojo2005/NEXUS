@@ -1,0 +1,27 @@
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"
+
+[theme]
+base = "dark"
+primaryColor = "#7642db"
+backgroundColor = "#0B1120"
+secondaryBackgroundColor = "#182235"
+textColor = "#F1F5F9"
+linkColor = "#67E8F9"
+borderColor = "#2B3951"
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "12px"
+buttonRadius = "10px"
+paddingTop = "2.25rem"
+paddingBottom = "3rem"
+
+[theme.sidebar]
+backgroundColor = "#101829"
+secondaryBackgroundColor = "#202B42"
+borderColor = "#273449"
+paddingTop = "1.25rem"

@@ -1,0 +1,157 @@
+[
+  {
+    "question": "How does Orion produce grid-ready power from sunlight?",
+    "claims": [
+      "Orion rooftop panels convert sunlight directly into electricity using photovoltaic cells. [S2]",
+      "A solar inverter converts the array's direct current into alternating current for the grid. [S1]"
+    ],
+    "evidence": {
+      "S1": "A solar inverter converts the array's direct current into alternating current for the grid.",
+      "S2": "Orion rooftop panels convert sunlight directly into electricity using photovoltaic cells.",
+      "S3": "Zephyr spaces turbines apart to reduce wake turbulence behind each rotor."
+    },
+    "references": [
+      "Orion rooftop panels convert sunlight directly into electricity using photovoltaic cells.",
+      "A solar inverter converts the array's direct current into alternating current for the grid."
+    ],
+    "checks": {
+      "claim_count": 2,
+      "marker_count": 2,
+      "identifier_validity": 1.0,
+      "coverage": 1.0,
+      "citation_exact_support": 1.0,
+      "faithfulness_proxy": 1.0,
+      "relevance_proxy": 1.0,
+      "unsupported_candidates": []
+    }
+  },
+  {
+    "question": "Which mechanisms adjust the orientation of the blades and nacelle?",
+    "claims": [
+      "Pitch control changes blade angle to regulate wind turbine power. [S2]",
+      "Yaw drives turn the nacelle to face the wind direction. [S1]"
+    ],
+    "evidence": {
+      "S1": "Pitch control changes blade angle to regulate wind turbine power.",
+      "S2": "Yaw drives turn the nacelle to face the wind direction.",
+      "S3": "Zephyr turbines capture moving air with aerodynamic rotor blades."
+    },
+    "references": [
+      "Pitch control changes blade angle to regulate wind turbine power.",
+      "Yaw drives turn the nacelle to face the wind direction."
+    ],
+    "checks": {
+      "claim_count": 2,
+      "marker_count": 2,
+      "identifier_validity": 1.0,
+      "coverage": 1.0,
+      "citation_exact_support": 0.0,
+      "faithfulness_proxy": 1.0,
+      "relevance_proxy": 1.0,
+      "unsupported_candidates": []
+    }
+  },
+  {
+    "question": "How does Atlas keep charging voltages even?",
+    "claims": [
+      "The Atlas battery management system balances cell voltages during charging. [S99]"
+    ],
+    "evidence": {
+      "S1": "The Atlas battery management system balances cell voltages during charging.",
+      "S2": "Atlas lithium cells store electrical energy through reversible chemical reactions.",
+      "S3": "Atlas discharge power is measured in megawatts and limits instantaneous output."
+    },
+    "references": [
+      "The Atlas battery management system balances cell voltages during charging."
+    ],
+    "checks": {
+      "claim_count": 1,
+      "marker_count": 1,
+      "identifier_validity": 0.0,
+      "coverage": 0.0,
+      "citation_exact_support": 0.0,
+      "faithfulness_proxy": 1.0,
+      "relevance_proxy": 1.0,
+      "unsupported_candidates": []
+    }
+  },
+  {
+    "question": "How often are Delta readings transmitted and how are prices sent back?",
+    "claims": [
+      "Delta smart meters send electricity readings every fifteen minutes. [S1]",
+      "A two-way communication link lets the utility send price signals to meters."
+    ],
+    "evidence": {
+      "S1": "Delta smart meters send electricity readings every fifteen minutes.",
+      "S2": "A two-way communication link lets the utility send price signals to meters.",
+      "S3": "When renewable production exceeds local transmission capacity Delta orders curtailment."
+    },
+    "references": [
+      "Delta smart meters send electricity readings every fifteen minutes.",
+      "A two-way communication link lets the utility send price signals to meters."
+    ],
+    "checks": {
+      "claim_count": 2,
+      "marker_count": 1,
+      "identifier_validity": 1.0,
+      "coverage": 0.5,
+      "citation_exact_support": 1.0,
+      "faithfulness_proxy": 1.0,
+      "relevance_proxy": 1.0,
+      "unsupported_candidates": []
+    }
+  },
+  {
+    "question": "What controls microbes at treatment and inside delivery pipes?",
+    "claims": [
+      "Ultraviolet lamps inactivate microbes in treated drinking water. [S2]",
+      "Chlorine lasts exactly 90 days. [S1]"
+    ],
+    "evidence": {
+      "S1": "Residual chlorine protects against microbial growth in distribution pipes.",
+      "S2": "Ultraviolet lamps inactivate microbes in treated drinking water.",
+      "S3": "Pitch control changes blade angle to regulate wind turbine power."
+    },
+    "references": [
+      "Ultraviolet lamps inactivate microbes in treated drinking water.",
+      "Residual chlorine protects against microbial growth in distribution pipes."
+    ],
+    "checks": {
+      "claim_count": 2,
+      "marker_count": 2,
+      "identifier_validity": 1.0,
+      "coverage": 1.0,
+      "citation_exact_support": 0.5,
+      "faithfulness_proxy": 0.5,
+      "relevance_proxy": 0.5,
+      "unsupported_candidates": [
+        2
+      ]
+    }
+  },
+  {
+    "question": "Which two methods put charge back into Metro vehicles?",
+    "claims": [
+      "A two-way communication link lets the utility send price signals to meters. [S3]"
+    ],
+    "evidence": {
+      "S1": "Metro electric buses recover kinetic energy during braking and return it to their batteries.",
+      "S2": "Depot chargers replenish Metro buses between midnight and dawn at lower tariffs.",
+      "S3": "A two-way communication link lets the utility send price signals to meters."
+    },
+    "references": [
+      "Metro electric buses recover kinetic energy during braking and return it to their batteries.",
+      "Depot chargers replenish Metro buses between midnight and dawn at lower tariffs."
+    ],
+    "checks": {
+      "claim_count": 1,
+      "marker_count": 1,
+      "identifier_validity": 1.0,
+      "coverage": 1.0,
+      "citation_exact_support": 1.0,
+      "faithfulness_proxy": 1.0,
+      "relevance_proxy": 0.0,
+      "unsupported_candidates": []
+    }
+  }
+]

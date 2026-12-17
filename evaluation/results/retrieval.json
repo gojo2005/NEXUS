@@ -1,0 +1,2015 @@
+{
+  "k": 3,
+  "documents": 6,
+  "passages": 48,
+  "embedding": "BAAI/bge-small-en-v1.5",
+  "reranker": "BAAI/bge-reranker-base",
+  "threads": 4,
+  "dense_k": 20,
+  "sparse_k": 20,
+  "rrf_constant": 60,
+  "cold_index_ms": 1320.0825999992958,
+  "first_query_ms": {
+    "dense": 39.0573000004224,
+    "bm25": 3.1753999974171165,
+    "rrf": 42.30669999742531,
+    "reranked": 13575.87109999804,
+    "expanded": 13576.131999998324
+  },
+  "first_rerank_ms": 13533.564400000614,
+  "rerank_stage": {
+    "n": 24,
+    "mean_ms": 1640.3616500000073,
+    "median_ms": 1459.9324499995419,
+    "p95_ms": 3422.0571000005293
+  },
+  "summary": {
+    "dense": {
+      "precision": 0.5277777777777778,
+      "recall": 0.8541666666666666,
+      "rr": 0.9166666666666666,
+      "ndcg": 0.8200884362655929,
+      "context_recall": 0.8541666666666666,
+      "characters": 223.75,
+      "n": 24,
+      "mean_ms": 53.40051666613969,
+      "median_ms": 31.735200000184705,
+      "p95_ms": 227.68939999878057
+    },
+    "bm25": {
+      "precision": 0.3194444444444444,
+      "recall": 0.5416666666666666,
+      "rr": 0.6041666666666666,
+      "ndcg": 0.5041084977392057,
+      "context_recall": 0.5416666666666666,
+      "characters": 225.875,
+      "n": 24,
+      "mean_ms": 3.3556333335885333,
+      "median_ms": 2.73774999914167,
+      "p95_ms": 7.688300000154413
+    },
+    "rrf": {
+      "precision": 0.4305555555555555,
+      "recall": 0.7083333333333334,
+      "rr": 0.8125,
+      "ndcg": 0.6916084977392057,
+      "context_recall": 0.7083333333333334,
+      "characters": 226.625,
+      "n": 24,
+      "mean_ms": 56.84604166617646,
+      "median_ms": 34.101200000804965,
+      "p95_ms": 234.33899999872665
+    },
+    "reranked": {
+      "precision": 0.4861111111111111,
+      "recall": 0.7916666666666666,
+      "rr": 0.8055555555555556,
+      "ndcg": 0.7419405665159471,
+      "context_recall": 0.7916666666666666,
+      "characters": 224.25,
+      "n": 24,
+      "mean_ms": 1697.2076916661838,
+      "median_ms": 1490.6626499978302,
+      "p95_ms": 3568.050400001084
+    },
+    "expanded": {
+      "precision": 0.3194444444444444,
+      "recall": 0.5416666666666666,
+      "rr": 0.8055555555555556,
+      "ndcg": 0.5585490642551528,
+      "context_recall": 0.9375,
+      "characters": 350.9166666666667,
+      "n": 24,
+      "mean_ms": 1697.2268249998403,
+      "median_ms": 1490.6735499971546,
+      "p95_ms": 3568.144500004564
+    }
+  },
+  "queries": [
+    {
+      "question": "How does Orion produce grid-ready power from sunlight?",
+      "relevant": [
+        "solar1",
+        "solar2"
+      ],
+      "rerank_ms": 4076.5318000012485,
+      "candidates": 26,
+      "runs": {
+        "dense": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "solar1",
+            "solar4",
+            "solar5"
+          ],
+          "ms": 251.43820000084816,
+          "context_recall": 0.5,
+          "characters": 243
+        },
+        "bm25": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 0.9197207891481876,
+          "ids": [
+            "solar1",
+            "grid5",
+            "solar2"
+          ],
+          "ms": 13.264900000649504,
+          "context_recall": 1.0,
+          "characters": 243
+        },
+        "rrf": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "solar1",
+            "solar2",
+            "solar4"
+          ],
+          "ms": 265.3004999992845,
+          "context_recall": 1.0,
+          "characters": 250
+        },
+        "reranked": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "solar2",
+            "solar1",
+            "wind8"
+          ],
+          "ms": 4341.832300000533,
+          "context_recall": 1.0,
+          "characters": 253
+        },
+        "expanded": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "solar2",
+            "wind8"
+          ],
+          "ms": 4341.882600001554,
+          "context_recall": 1.0,
+          "characters": 326
+        }
+      }
+    },
+    {
+      "question": "What happens when a panel is in shadow and how is the impact reduced?",
+      "relevant": [
+        "solar3",
+        "solar4"
+      ],
+      "rerank_ms": 3422.0571000005293,
+      "candidates": 31,
+      "runs": {
+        "dense": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 0.5,
+          "ndcg": 0.6934264036172708,
+          "ids": [
+            "solar7",
+            "solar3",
+            "solar4"
+          ],
+          "ms": 138.1392000002961,
+          "context_recall": 1.0,
+          "characters": 218
+        },
+        "bm25": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "ids": [
+            "storage8",
+            "storage7",
+            "storage5"
+          ],
+          "ms": 7.688300000154413,
+          "context_recall": 0.0,
+          "characters": 213
+        },
+        "rrf": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 0.3333333333333333,
+          "ndcg": 0.3065735963827292,
+          "ids": [
+            "solar7",
+            "grid5",
+            "solar3"
+          ],
+          "ms": 145.99330000055488,
+          "context_recall": 0.5,
+          "characters": 211
+        },
+        "reranked": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 0.5,
+          "ndcg": 0.38685280723454163,
+          "ids": [
+            "solar7",
+            "solar3",
+            "wind8"
+          ],
+          "ms": 3568.050400001084,
+          "context_recall": 0.5,
+          "characters": 221
+        },
+        "expanded": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 0.5,
+          "ndcg": 0.38685280723454163,
+          "ids": [
+            "solar7",
+            "solar3",
+            "wind8"
+          ],
+          "ms": 3568.144500004564,
+          "context_recall": 1.0,
+          "characters": 439
+        }
+      }
+    },
+    {
+      "question": "Which two approaches orient solar equipment to capture more light?",
+      "relevant": [
+        "solar5",
+        "solar6"
+      ],
+      "rerank_ms": 2126.154500001576,
+      "candidates": 30,
+      "runs": {
+        "dense": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 0.5,
+          "ndcg": 0.38685280723454163,
+          "ids": [
+            "solar1",
+            "solar6",
+            "solar4"
+          ],
+          "ms": 227.68939999878057,
+          "context_recall": 0.5,
+          "characters": 231
+        },
+        "bm25": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "ids": [
+            "solar7",
+            "wind1",
+            "grid4"
+          ],
+          "ms": 6.516600002214545,
+          "context_recall": 0.0,
+          "characters": 211
+        },
+        "rrf": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 0.5,
+          "ndcg": 0.38685280723454163,
+          "ids": [
+            "solar7",
+            "solar6",
+            "wind1"
+          ],
+          "ms": 234.33899999872665,
+          "context_recall": 0.5,
+          "characters": 208
+        },
+        "reranked": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 0.5,
+          "ndcg": 0.38685280723454163,
+          "ids": [
+            "wind8",
+            "solar6",
+            "wind1"
+          ],
+          "ms": 2360.4935000003024,
+          "context_recall": 0.5,
+          "characters": 210
+        },
+        "expanded": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 0.5,
+          "ndcg": 0.38685280723454163,
+          "ids": [
+            "wind8",
+            "solar6",
+            "wind1"
+          ],
+          "ms": 2360.5123000015737,
+          "context_recall": 1.0,
+          "characters": 450
+        }
+      }
+    },
+    {
+      "question": "What blocks light on Orion glass and when is it cleaned?",
+      "relevant": [
+        "solar7",
+        "solar8"
+      ],
+      "rerank_ms": 1477.2628999999142,
+      "candidates": 28,
+      "runs": {
+        "dense": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "solar7",
+            "solar4",
+            "solar1"
+          ],
+          "ms": 29.801599997881567,
+          "context_recall": 0.5,
+          "characters": 230
+        },
+        "bm25": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "solar7",
+            "transit1",
+            "storage5"
+          ],
+          "ms": 2.0640999973693397,
+          "context_recall": 0.5,
+          "characters": 226
+        },
+        "rrf": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "solar7",
+            "solar4",
+            "solar1"
+          ],
+          "ms": 31.90889999314095,
+          "context_recall": 0.5,
+          "characters": 230
+        },
+        "reranked": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 0.5,
+          "ndcg": 0.38685280723454163,
+          "ids": [
+            "solar1",
+            "solar7",
+            "water5"
+          ],
+          "ms": 1509.1717999930552,
+          "context_recall": 0.5,
+          "characters": 224
+        },
+        "expanded": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 0.5,
+          "ndcg": 0.38685280723454163,
+          "ids": [
+            "solar1",
+            "solar7",
+            "water5"
+          ],
+          "ms": 1509.1823999900953,
+          "context_recall": 1.0,
+          "characters": 466
+        }
+      }
+    },
+    {
+      "question": "How does Zephyr turn airflow into electricity?",
+      "relevant": [
+        "wind1",
+        "wind2"
+      ],
+      "rerank_ms": 1702.5033999998413,
+      "candidates": 23,
+      "runs": {
+        "dense": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 0.9197207891481876,
+          "ids": [
+            "wind1",
+            "wind8",
+            "wind2"
+          ],
+          "ms": 35.01559999858728,
+          "context_recall": 1.0,
+          "characters": 220
+        },
+        "bm25": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 0.5,
+          "ndcg": 0.38685280723454163,
+          "ids": [
+            "solar1",
+            "wind2",
+            "wind4"
+          ],
+          "ms": 2.731099997618003,
+          "context_recall": 0.5,
+          "characters": 226
+        },
+        "rrf": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "wind1",
+            "wind2",
+            "wind8"
+          ],
+          "ms": 37.805999996635364,
+          "context_recall": 1.0,
+          "characters": 220
+        },
+        "reranked": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "wind1",
+            "wind8",
+            "wind3"
+          ],
+          "ms": 1740.3093999964767,
+          "context_recall": 0.5,
+          "characters": 203
+        },
+        "expanded": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "wind1",
+            "wind8",
+            "wind3"
+          ],
+          "ms": 1740.320899996732,
+          "context_recall": 1.0,
+          "characters": 414
+        }
+      }
+    },
+    {
+      "question": "Which mechanisms adjust the orientation of the blades and nacelle?",
+      "relevant": [
+        "wind3",
+        "wind4"
+      ],
+      "rerank_ms": 2615.185200000269,
+      "candidates": 30,
+      "runs": {
+        "dense": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 0.9197207891481876,
+          "ids": [
+            "wind3",
+            "wind1",
+            "wind4"
+          ],
+          "ms": 35.92049999861047,
+          "context_recall": 1.0,
+          "characters": 185
+        },
+        "bm25": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "wind4",
+            "wind1",
+            "solar7"
+          ],
+          "ms": 2.0870999978797045,
+          "context_recall": 0.5,
+          "characters": 191
+        },
+        "rrf": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "wind4",
+            "wind1",
+            "solar7"
+          ],
+          "ms": 38.0639999966661,
+          "context_recall": 0.5,
+          "characters": 191
+        },
+        "reranked": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "wind3",
+            "wind4",
+            "wind1"
+          ],
+          "ms": 2653.249199996935,
+          "context_recall": 1.0,
+          "characters": 185
+        },
+        "expanded": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "wind3",
+            "wind1"
+          ],
+          "ms": 2653.273799995077,
+          "context_recall": 1.0,
+          "characters": 269
+        }
+      }
+    },
+    {
+      "question": "What are the lower and upper operating speed thresholds at Zephyr?",
+      "relevant": [
+        "wind5",
+        "wind6"
+      ],
+      "rerank_ms": 1972.365900001023,
+      "candidates": 31,
+      "runs": {
+        "dense": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "wind6",
+            "wind8",
+            "wind1"
+          ],
+          "ms": 55.39090000092983,
+          "context_recall": 0.5,
+          "characters": 218
+        },
+        "bm25": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "wind6",
+            "transit2",
+            "storage3"
+          ],
+          "ms": 2.9250000006868504,
+          "context_recall": 0.5,
+          "characters": 236
+        },
+        "rrf": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "wind6",
+            "storage3",
+            "wind2"
+          ],
+          "ms": 58.42019999909098,
+          "context_recall": 0.5,
+          "characters": 238
+        },
+        "reranked": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "wind6",
+            "wind5",
+            "solar4"
+          ],
+          "ms": 2030.786100000114,
+          "context_recall": 1.0,
+          "characters": 234
+        },
+        "expanded": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "wind6",
+            "solar4"
+          ],
+          "ms": 2030.816099999356,
+          "context_recall": 1.0,
+          "characters": 313
+        }
+      }
+    },
+    {
+      "question": "Why avoid clustering wind turbines too closely?",
+      "relevant": [
+        "wind8"
+      ],
+      "rerank_ms": 1132.3996000028274,
+      "candidates": 20,
+      "runs": {
+        "dense": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "ids": [
+            "wind3",
+            "wind8",
+            "grid7"
+          ],
+          "ms": 35.08710000096471,
+          "context_recall": 1.0,
+          "characters": 225
+        },
+        "bm25": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "rr": 0.3333333333333333,
+          "ndcg": 0.5,
+          "ids": [
+            "wind5",
+            "wind1",
+            "wind8"
+          ],
+          "ms": 2.9214000023785047,
+          "context_recall": 1.0,
+          "characters": 222
+        },
+        "rrf": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "wind8",
+            "wind3",
+            "wind1"
+          ],
+          "ms": 38.071600003604544,
+          "context_recall": 1.0,
+          "characters": 203
+        },
+        "reranked": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "rr": 0.3333333333333333,
+          "ndcg": 0.5,
+          "ids": [
+            "grid5",
+            "storage6",
+            "wind8"
+          ],
+          "ms": 1170.471200006432,
+          "context_recall": 1.0,
+          "characters": 225
+        },
+        "expanded": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "rr": 0.3333333333333333,
+          "ndcg": 0.5,
+          "ids": [
+            "grid5",
+            "storage6",
+            "wind8"
+          ],
+          "ms": 1170.487300005334,
+          "context_recall": 1.0,
+          "characters": 442
+        }
+      }
+    },
+    {
+      "question": "How does Atlas keep charging voltages even?",
+      "relevant": [
+        "storage2"
+      ],
+      "rerank_ms": 811.2536999979056,
+      "candidates": 21,
+      "runs": {
+        "dense": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "storage2",
+            "storage1",
+            "storage4"
+          ],
+          "ms": 30.33309999955236,
+          "context_recall": 1.0,
+          "characters": 219
+        },
+        "bm25": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "storage2",
+            "solar3",
+            "storage1"
+          ],
+          "ms": 2.686400002858136,
+          "context_recall": 1.0,
+          "characters": 234
+        },
+        "rrf": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "storage2",
+            "storage1",
+            "storage4"
+          ],
+          "ms": 33.07490000224789,
+          "context_recall": 1.0,
+          "characters": 219
+        },
+        "reranked": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "storage2",
+            "storage1",
+            "storage8"
+          ],
+          "ms": 844.3286000001535,
+          "context_recall": 1.0,
+          "characters": 236
+        },
+        "expanded": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "storage2",
+            "storage8"
+          ],
+          "ms": 844.3396000002394,
+          "context_recall": 1.0,
+          "characters": 309
+        }
+      }
+    },
+    {
+      "question": "Why is heat harmful to Atlas cells and how is it removed?",
+      "relevant": [
+        "storage3",
+        "storage4"
+      ],
+      "rerank_ms": 1442.6019999991695,
+      "candidates": 28,
+      "runs": {
+        "dense": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "storage4",
+            "storage1",
+            "storage2"
+          ],
+          "ms": 26.620399999956135,
+          "context_recall": 0.5,
+          "characters": 219
+        },
+        "bm25": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 0.3333333333333333,
+          "ndcg": 0.3065735963827292,
+          "ids": [
+            "storage8",
+            "storage7",
+            "storage4"
+          ],
+          "ms": 2.858100000594277,
+          "context_recall": 0.5,
+          "characters": 212
+        },
+        "rrf": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "storage4",
+            "storage1",
+            "storage8"
+          ],
+          "ms": 29.55150000343565,
+          "context_recall": 0.5,
+          "characters": 223
+        },
+        "reranked": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "storage4",
+            "storage3",
+            "storage1"
+          ],
+          "ms": 1472.1535000026051,
+          "context_recall": 1.0,
+          "characters": 220
+        },
+        "expanded": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "storage4",
+            "storage1"
+          ],
+          "ms": 1472.164700004214,
+          "context_recall": 1.0,
+          "characters": 297
+        }
+      }
+    },
+    {
+      "question": "How is excess electricity banked using elevation and released later?",
+      "relevant": [
+        "storage5",
+        "storage6"
+      ],
+      "rerank_ms": 1212.1841000007407,
+      "candidates": 25,
+      "runs": {
+        "dense": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "storage5",
+            "storage6",
+            "water2"
+          ],
+          "ms": 29.501699998945696,
+          "context_recall": 1.0,
+          "characters": 226
+        },
+        "bm25": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 0.5,
+          "ndcg": 0.38685280723454163,
+          "ids": [
+            "solar1",
+            "storage5",
+            "storage8"
+          ],
+          "ms": 2.789999998640269,
+          "context_recall": 0.5,
+          "characters": 231
+        },
+        "rrf": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "storage5",
+            "solar1",
+            "storage8"
+          ],
+          "ms": 32.35379999750876,
+          "context_recall": 0.5,
+          "characters": 231
+        },
+        "reranked": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 0.5,
+          "ndcg": 0.6934264036172708,
+          "ids": [
+            "grid5",
+            "storage5",
+            "storage6"
+          ],
+          "ms": 1244.5378999982495,
+          "context_recall": 1.0,
+          "characters": 215
+        },
+        "expanded": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 0.5,
+          "ndcg": 0.38685280723454163,
+          "ids": [
+            "grid5",
+            "storage5"
+          ],
+          "ms": 1244.5489999990968,
+          "context_recall": 1.0,
+          "characters": 297
+        }
+      }
+    },
+    {
+      "question": "Which units distinguish the amount stored from the rate of discharge?",
+      "relevant": [
+        "storage7",
+        "storage8"
+      ],
+      "rerank_ms": 1515.265800000634,
+      "candidates": 30,
+      "runs": {
+        "dense": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "storage7",
+            "storage8",
+            "storage2"
+          ],
+          "ms": 28.56679999968037,
+          "context_recall": 1.0,
+          "characters": 225
+        },
+        "bm25": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "ids": [
+            "water2",
+            "storage6",
+            "transit6"
+          ],
+          "ms": 2.7516999980434775,
+          "context_recall": 0.0,
+          "characters": 225
+        },
+        "rrf": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "storage7",
+            "storage8",
+            "water2"
+          ],
+          "ms": 31.389100000524195,
+          "context_recall": 1.0,
+          "characters": 224
+        },
+        "reranked": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "storage7",
+            "grid5",
+            "storage1"
+          ],
+          "ms": 1546.6549000011582,
+          "context_recall": 0.5,
+          "characters": 216
+        },
+        "expanded": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "storage7",
+            "grid5",
+            "storage1"
+          ],
+          "ms": 1546.6697000010754,
+          "context_recall": 1.0,
+          "characters": 453
+        }
+      }
+    },
+    {
+      "question": "What incentive do factories get for shifting loads at busy times?",
+      "relevant": [
+        "grid1",
+        "grid2"
+      ],
+      "rerank_ms": 1219.6098000022175,
+      "candidates": 24,
+      "runs": {
+        "dense": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "grid2",
+            "grid7",
+            "grid5"
+          ],
+          "ms": 30.907699998351745,
+          "context_recall": 0.5,
+          "characters": 228
+        },
+        "bm25": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "grid2",
+            "transit5",
+            "wind6"
+          ],
+          "ms": 2.0374000014271587,
+          "context_recall": 0.5,
+          "characters": 227
+        },
+        "rrf": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "grid2",
+            "transit5",
+            "transit2"
+          ],
+          "ms": 32.98309999809135,
+          "context_recall": 0.5,
+          "characters": 227
+        },
+        "reranked": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "grid2",
+            "storage6",
+            "grid5"
+          ],
+          "ms": 1252.5929000003089,
+          "context_recall": 0.5,
+          "characters": 230
+        },
+        "expanded": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "grid2",
+            "storage6",
+            "grid5"
+          ],
+          "ms": 1252.6037000025099,
+          "context_recall": 1.0,
+          "characters": 459
+        }
+      }
+    },
+    {
+      "question": "How often are Delta readings transmitted and how are prices sent back?",
+      "relevant": [
+        "grid3",
+        "grid4"
+      ],
+      "rerank_ms": 1076.2118000020564,
+      "candidates": 22,
+      "runs": {
+        "dense": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 0.9197207891481876,
+          "ids": [
+            "grid3",
+            "grid7",
+            "grid4"
+          ],
+          "ms": 29.63429999726941,
+          "context_recall": 1.0,
+          "characters": 229
+        },
+        "bm25": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "grid3",
+            "grid7",
+            "storage3"
+          ],
+          "ms": 2.2320999996736646,
+          "context_recall": 0.5,
+          "characters": 230
+        },
+        "rrf": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "grid3",
+            "grid7",
+            "grid1"
+          ],
+          "ms": 31.929299995681504,
+          "context_recall": 0.5,
+          "characters": 237
+        },
+        "reranked": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "grid3",
+            "grid4",
+            "grid7"
+          ],
+          "ms": 1108.141099997738,
+          "context_recall": 1.0,
+          "characters": 229
+        },
+        "expanded": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "grid3",
+            "grid7"
+          ],
+          "ms": 1108.1544999979087,
+          "context_recall": 1.0,
+          "characters": 306
+        }
+      }
+    },
+    {
+      "question": "What happens to grid frequency during a shortfall and how does Delta respond?",
+      "relevant": [
+        "grid5",
+        "grid6"
+      ],
+      "rerank_ms": 1602.107499998965,
+      "candidates": 27,
+      "runs": {
+        "dense": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 0.9197207891481876,
+          "ids": [
+            "grid5",
+            "grid7",
+            "grid6"
+          ],
+          "ms": 27.089899998827605,
+          "context_recall": 1.0,
+          "characters": 230
+        },
+        "bm25": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "grid6",
+            "grid5",
+            "grid1"
+          ],
+          "ms": 2.8305000014370307,
+          "context_recall": 1.0,
+          "characters": 226
+        },
+        "rrf": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "grid5",
+            "grid6",
+            "grid1"
+          ],
+          "ms": 29.98710000247229,
+          "context_recall": 1.0,
+          "characters": 226
+        },
+        "reranked": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 0.5,
+          "ndcg": 0.6934264036172708,
+          "ids": [
+            "grid1",
+            "grid5",
+            "grid6"
+          ],
+          "ms": 1632.0946000014374,
+          "context_recall": 1.0,
+          "characters": 226
+        },
+        "expanded": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 0.5,
+          "ndcg": 0.38685280723454163,
+          "ids": [
+            "grid1",
+            "grid5"
+          ],
+          "ms": 1632.106000000931,
+          "context_recall": 1.0,
+          "characters": 306
+        }
+      }
+    },
+    {
+      "question": "Why would Delta restrict renewable output?",
+      "relevant": [
+        "grid7"
+      ],
+      "rerank_ms": 888.4677999994892,
+      "candidates": 20,
+      "runs": {
+        "dense": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "grid7",
+            "grid1",
+            "storage8"
+          ],
+          "ms": 23.049100000207545,
+          "context_recall": 1.0,
+          "characters": 249
+        },
+        "bm25": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "grid7",
+            "storage8",
+            "grid3"
+          ],
+          "ms": 2.6711999998951796,
+          "context_recall": 1.0,
+          "characters": 233
+        },
+        "rrf": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "grid7",
+            "storage8",
+            "grid1"
+          ],
+          "ms": 25.771699998585973,
+          "context_recall": 1.0,
+          "characters": 249
+        },
+        "reranked": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "grid7",
+            "grid5",
+            "storage6"
+          ],
+          "ms": 914.2394999980752,
+          "context_recall": 1.0,
+          "characters": 239
+        },
+        "expanded": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "grid7",
+            "grid5",
+            "storage6"
+          ],
+          "ms": 914.2522000001918,
+          "context_recall": 1.0,
+          "characters": 460
+        }
+      }
+    },
+    {
+      "question": "How does Blue Harbor remove salt and save pressure energy?",
+      "relevant": [
+        "water1",
+        "water2"
+      ],
+      "rerank_ms": 1704.9916999967536,
+      "candidates": 25,
+      "runs": {
+        "dense": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 0.9197207891481876,
+          "ids": [
+            "water1",
+            "water7",
+            "water2"
+          ],
+          "ms": 27.24859999943874,
+          "context_recall": 1.0,
+          "characters": 240
+        },
+        "bm25": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 0.3333333333333333,
+          "ndcg": 0.3065735963827292,
+          "ids": [
+            "water3",
+            "water7",
+            "water2"
+          ],
+          "ms": 2.7546000019356143,
+          "context_recall": 0.5,
+          "characters": 217
+        },
+        "rrf": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 0.5,
+          "ndcg": 0.38685280723454163,
+          "ids": [
+            "water7",
+            "water1",
+            "water3"
+          ],
+          "ms": 30.063099999097176,
+          "context_recall": 0.5,
+          "characters": 233
+        },
+        "reranked": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 0.9197207891481876,
+          "ids": [
+            "water1",
+            "storage6",
+            "water2"
+          ],
+          "ms": 1735.0547999958508,
+          "context_recall": 1.0,
+          "characters": 253
+        },
+        "expanded": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "water1",
+            "storage6"
+          ],
+          "ms": 1735.0656999951752,
+          "context_recall": 1.0,
+          "characters": 318
+        }
+      }
+    },
+    {
+      "question": "Which processes remove large objects and improve drinking water flavor?",
+      "relevant": [
+        "water3",
+        "water4"
+      ],
+      "rerank_ms": 1550.1589000014064,
+      "candidates": 24,
+      "runs": {
+        "dense": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 0.5,
+          "ndcg": 0.6934264036172708,
+          "ids": [
+            "water5",
+            "water4",
+            "water3"
+          ],
+          "ms": 32.66219999932218,
+          "context_recall": 1.0,
+          "characters": 204
+        },
+        "bm25": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 0.9197207891481876,
+          "ids": [
+            "water3",
+            "water5",
+            "water4"
+          ],
+          "ms": 1.9595999983721413,
+          "context_recall": 1.0,
+          "characters": 204
+        },
+        "rrf": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 0.5,
+          "ndcg": 0.6934264036172708,
+          "ids": [
+            "water5",
+            "water3",
+            "water4"
+          ],
+          "ms": 34.69000000040978,
+          "context_recall": 1.0,
+          "characters": 204
+        },
+        "reranked": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "water4",
+            "water3",
+            "water5"
+          ],
+          "ms": 1584.8489000018162,
+          "context_recall": 1.0,
+          "characters": 204
+        },
+        "expanded": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "water4",
+            "water5"
+          ],
+          "ms": 1584.8617000010563,
+          "context_recall": 1.0,
+          "characters": 280
+        }
+      }
+    },
+    {
+      "question": "What controls microbes at treatment and inside delivery pipes?",
+      "relevant": [
+        "water5",
+        "water6"
+      ],
+      "rerank_ms": 1420.2369000013277,
+      "candidates": 27,
+      "runs": {
+        "dense": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "water6",
+            "water5",
+            "water3"
+          ],
+          "ms": 31.88629999931436,
+          "context_recall": 1.0,
+          "characters": 205
+        },
+        "bm25": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 0.5,
+          "ndcg": 0.6934264036172708,
+          "ids": [
+            "transit2",
+            "water5",
+            "water6"
+          ],
+          "ms": 2.71450000218465,
+          "context_recall": 1.0,
+          "characters": 218
+        },
+        "rrf": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "water6",
+            "water5",
+            "solar7"
+          ],
+          "ms": 34.65810000125202,
+          "context_recall": 1.0,
+          "characters": 209
+        },
+        "reranked": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "water6",
+            "water5",
+            "wind3"
+          ],
+          "ms": 1454.8950000025798,
+          "context_recall": 1.0,
+          "characters": 203
+        },
+        "expanded": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "water6",
+            "wind3"
+          ],
+          "ms": 1454.9086000042735,
+          "context_recall": 1.0,
+          "characters": 260
+        }
+      }
+    },
+    {
+      "question": "How do tanks provide daytime pressure without running pumps at peak prices?",
+      "relevant": [
+        "water7",
+        "water8"
+      ],
+      "rerank_ms": 1385.8365999985836,
+      "candidates": 24,
+      "runs": {
+        "dense": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "water8",
+            "water7",
+            "water2"
+          ],
+          "ms": 33.34080000058748,
+          "context_recall": 1.0,
+          "characters": 228
+        },
+        "bm25": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "water8",
+            "water7",
+            "water2"
+          ],
+          "ms": 2.61559999853489,
+          "context_recall": 1.0,
+          "characters": 228
+        },
+        "rrf": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "water8",
+            "water7",
+            "water2"
+          ],
+          "ms": 36.01109999726759,
+          "context_recall": 1.0,
+          "characters": 228
+        },
+        "reranked": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 0.5,
+          "ndcg": 0.38685280723454163,
+          "ids": [
+            "storage6",
+            "water8",
+            "storage5"
+          ],
+          "ms": 1421.8476999958511,
+          "context_recall": 0.5,
+          "characters": 230
+        },
+        "expanded": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 0.5,
+          "ndcg": 0.38685280723454163,
+          "ids": [
+            "storage6",
+            "water8"
+          ],
+          "ms": 1421.8606999966141,
+          "context_recall": 1.0,
+          "characters": 308
+        }
+      }
+    },
+    {
+      "question": "Which two methods put charge back into Metro vehicles?",
+      "relevant": [
+        "transit1",
+        "transit2"
+      ],
+      "rerank_ms": 1066.1894000004395,
+      "candidates": 21,
+      "runs": {
+        "dense": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "transit1",
+            "transit2",
+            "transit3"
+          ],
+          "ms": 31.72179999819491,
+          "context_recall": 1.0,
+          "characters": 246
+        },
+        "bm25": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "ids": [
+            "grid4",
+            "solar1",
+            "wind2"
+          ],
+          "ms": 1.8963000002258923,
+          "context_recall": 0.0,
+          "characters": 246
+        },
+        "rrf": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 0.3333333333333333,
+          "ndcg": 0.3065735963827292,
+          "ids": [
+            "transit3",
+            "solar1",
+            "transit1"
+          ],
+          "ms": 33.65549999944051,
+          "context_recall": 0.5,
+          "characters": 255
+        },
+        "reranked": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "transit1",
+            "transit2",
+            "grid4"
+          ],
+          "ms": 1099.84489999988,
+          "context_recall": 1.0,
+          "characters": 247
+        },
+        "expanded": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "transit1",
+            "grid4"
+          ],
+          "ms": 1099.8584000008123,
+          "context_recall": 1.0,
+          "characters": 316
+        }
+      }
+    },
+    {
+      "question": "How does Metro locate vehicles and forecast when they will arrive?",
+      "relevant": [
+        "transit3",
+        "transit4"
+      ],
+      "rerank_ms": 1273.9072999975178,
+      "candidates": 25,
+      "runs": {
+        "dense": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "transit3",
+            "transit4",
+            "transit7"
+          ],
+          "ms": 32.07069999916712,
+          "context_recall": 1.0,
+          "characters": 219
+        },
+        "bm25": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "ids": [
+            "transit2",
+            "transit1",
+            "storage5"
+          ],
+          "ms": 2.8169000033813063,
+          "context_recall": 0.0,
+          "characters": 235
+        },
+        "rrf": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 0.3333333333333333,
+          "ndcg": 0.3065735963827292,
+          "ids": [
+            "transit2",
+            "transit1",
+            "transit3"
+          ],
+          "ms": 34.96650000306545,
+          "context_recall": 0.5,
+          "characters": 246
+        },
+        "reranked": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "transit4",
+            "transit3",
+            "solar6"
+          ],
+          "ms": 1308.8738000005833,
+          "context_recall": 1.0,
+          "characters": 224
+        },
+        "expanded": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "transit4",
+            "solar6"
+          ],
+          "ms": 1308.896200000163,
+          "context_recall": 1.0,
+          "characters": 310
+        }
+      }
+    },
+    {
+      "question": "How can public transport get through congested roads and junctions faster?",
+      "relevant": [
+        "transit5",
+        "transit6"
+      ],
+      "rerank_ms": 1544.8321999974723,
+      "candidates": 25,
+      "runs": {
+        "dense": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "transit6",
+            "transit3",
+            "transit4"
+          ],
+          "ms": 31.7486000021745,
+          "context_recall": 0.5,
+          "characters": 214
+        },
+        "bm25": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "ids": [
+            "solar3",
+            "storage1",
+            "storage6"
+          ],
+          "ms": 2.744400000665337,
+          "context_recall": 0.0,
+          "characters": 248
+        },
+        "rrf": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "ids": [
+            "solar3",
+            "transit1",
+            "storage6"
+          ],
+          "ms": 34.54690000216942,
+          "context_recall": 0.0,
+          "characters": 258
+        },
+        "reranked": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "ids": [
+            "transit3",
+            "transit4",
+            "grid8"
+          ],
+          "ms": 1579.3790999996418,
+          "context_recall": 0.0,
+          "characters": 227
+        },
+        "expanded": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "ids": [
+            "transit3",
+            "grid8"
+          ],
+          "ms": 1579.3889999986277,
+          "context_recall": 0.0,
+          "characters": 316
+        }
+      }
+    },
+    {
+      "question": "Which water utility and public transport operations use cheaper overnight energy?",
+      "relevant": [
+        "water7",
+        "transit2"
+      ],
+      "rerank_ms": 1130.36369999827,
+      "candidates": 26,
+      "runs": {
+        "dense": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "ids": [
+            "water7",
+            "transit2",
+            "storage5"
+          ],
+          "ms": 26.747899999463698,
+          "context_recall": 1.0,
+          "characters": 219
+        },
+        "bm25": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "water7",
+            "solar7",
+            "transit1"
+          ],
+          "ms": 1.9773999993049074,
+          "context_recall": 0.5,
+          "characters": 239
+        },
+        "rrf": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 0.9197207891481876,
+          "ids": [
+            "water7",
+            "storage5",
+            "transit2"
+          ],
+          "ms": 28.76979999928153,
+          "context_recall": 1.0,
+          "characters": 219
+        },
+        "reranked": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "water7",
+            "storage5",
+            "storage6"
+          ],
+          "ms": 1159.1334999975516,
+          "context_recall": 0.5,
+          "characters": 228
+        },
+        "expanded": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "ids": [
+            "water7",
+            "storage5"
+          ],
+          "ms": 1159.144199998991,
+          "context_recall": 0.5,
+          "characters": 308
+        }
+      }
+    }
+  ]
+}
