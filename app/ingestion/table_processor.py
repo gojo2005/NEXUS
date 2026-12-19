@@ -7,6 +7,7 @@ and stores both searchable Markdown and original CSV data.
 from pathlib import Path
 from uuid import uuid4
 
+import pandas as pd
 import pymupdf
 
 from app.config import settings

@@ -10,7 +10,6 @@ from uuid import uuid4
 from time import perf_counter
 from typing import Literal
 
-from app.config import settings
 from app.graph.state import ResearchState
 
 from app.graph.workflow import (
@@ -31,6 +30,8 @@ from app.utils.logger import get_logger
 
 
 logger = get_logger(__name__)
+
+MAX_CONCURRENT_TASKS = 4
 
 GRAPH_RECURSION_LIMIT = 20
 
@@ -100,12 +101,12 @@ def get_execution_config(
 
         return create_thread_config(
             research_id=research_id,
-            max_concurrency=settings.MAX_CONCURRENT_AGENTS,
+            max_concurrency=MAX_CONCURRENT_TASKS,
             recursion_limit=GRAPH_RECURSION_LIMIT
         )
 
     return {
-        "max_concurrency": settings.MAX_CONCURRENT_AGENTS,
+        "max_concurrency": MAX_CONCURRENT_TASKS,
         "recursion_limit": GRAPH_RECURSION_LIMIT
     }
 

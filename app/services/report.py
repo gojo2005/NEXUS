@@ -3,6 +3,7 @@
 from app.reports.builder import build_report
 from app.reports.markdown_exporter import export_markdown
 from app.reports.models import ResearchReport
+from app.reports.pdf_exporter import export_pdf
 from app.schemas import ResearchResponse
 from app.storage.research import ResearchRepository
 from app.utils.logger import get_logger
@@ -45,6 +46,4 @@ class ReportService:
         return export_markdown(self.get_report(research_id))
 
     def export_pdf(self, research_id: str) -> bytes:
-        from app.reports.pdf_exporter import export_pdf
-
         return export_pdf(self.get_report(research_id))

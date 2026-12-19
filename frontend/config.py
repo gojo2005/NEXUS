@@ -28,11 +28,6 @@ def base_url(value: str) -> str:
 
 DEFAULT_URL = "http://127.0.0.1:8000"
 BACKEND = os.getenv("NEXUS_API_URL", DEFAULT_URL)
-try:
-    REMOTE = urlsplit(base_url(BACKEND)).hostname not in {"localhost", "127.0.0.1", "::1"}
-except ValueError:
-    REMOTE = True  # Fail closed on invalid deployment configuration.
-REQUIRE_TOKEN = REMOTE or os.getenv("NEXUS_REQUIRE_TOKEN") == "1"
-TIMEOUT = httpx.Timeout(100 if REMOTE else 30, connect=10)
+TIMEOUT = httpx.Timeout(30, connect=4)
 PROCESS_TIMEOUT = httpx.Timeout(1200, connect=5)
-STREAM_TIMEOUT = httpx.Timeout(120 if REMOTE else 90, connect=10)
+STREAM_TIMEOUT = httpx.Timeout(90, connect=5)

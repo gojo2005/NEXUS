@@ -94,10 +94,25 @@ def _invoke(model, message: HumanMessage, provider: str):
 def prepare_image(image_path: Path) -> bytes:
     """Resize and convert an image into JPEG bytes."""
 
-    with Image.open(image_path) as source, BytesIO() as buffer:
-        source.thumbnail((MAX_IMAGE_DIMENSION, MAX_IMAGE_DIMENSION))
-        with source.convert("RGB") as image:
-            image.save(buffer, format="JPEG", quality=85)
+    with Image.open(image_path) as image:
+
+        image = image.convert("RGB")
+
+        image.thumbnail(
+            (
+                MAX_IMAGE_DIMENSION,
+                MAX_IMAGE_DIMENSION
+            )
+        )
+
+        buffer = BytesIO()
+
+        image.save(
+            buffer,
+            format="JPEG",
+            quality=85
+        )
+
         return buffer.getvalue()
 
 

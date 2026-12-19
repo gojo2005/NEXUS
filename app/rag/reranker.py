@@ -4,13 +4,10 @@ It jointly evaluates each query-document pair using a BGE
 reranker to improve the relevance of retrieved candidates.
 """
 
-from app.utils.lazy import shared_resource
+from functools import lru_cache
 from threading import Lock
 
-from typing import TYPE_CHECKING
-
-if TYPE_CHECKING:
-    from sentence_transformers import CrossEncoder
+from sentence_transformers import CrossEncoder
 
 from app.config import settings
 from app.utils.logger import get_logger
@@ -21,16 +18,14 @@ logger = get_logger(__name__)
 _reranker_lock = Lock()
 
 
-@shared_resource
-def get_reranker() -> "CrossEncoder":
+@lru_cache(maxsize=1)
+def get_reranker() -> CrossEncoder:
     """Load and cache the cross-encoder reranking model."""
 
     logger.info(
         "Loading reranker model: %s",
         settings.RERANKER_MODEL
     )
-
-    from sentence_transformers import CrossEncoder
 
     model = CrossEncoder(
         settings.RERANKER_MODEL,
@@ -89,7 +84,7 @@ def rerank_documents(
 
         scores = model.predict(
             pairs,
-            batch_size=settings.RERANK_BATCH_SIZE,
+            batch_size=8,
             show_progress_bar=False,
             convert_to_numpy=True
         )

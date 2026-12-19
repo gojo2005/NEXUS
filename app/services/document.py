@@ -5,7 +5,6 @@ document persistence and workspace cache invalidation.
 """
 
 import sqlite3
-from typing import BinaryIO
 
 from pathlib import Path
 from threading import RLock
@@ -75,7 +74,7 @@ class DocumentService:
 
     def upload(
         self,
-        content: bytes | BinaryIO,
+        content: bytes,
         filename: str,
         workspace_id: str,
         enable_ocr: bool = True,

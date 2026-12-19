@@ -4,7 +4,7 @@ It extracts machine-readable text from scanned PDF pages using
 local PaddleOCR models and preserves the original page metadata.
 """
 
-from app.utils.lazy import shared_resource
+from functools import lru_cache
 from pathlib import Path
 from threading import Lock
 
@@ -17,7 +17,7 @@ logger = get_logger(__name__)
 _ocr_lock = Lock()
 
 
-@shared_resource
+@lru_cache(maxsize=1)
 def get_ocr_engine():
     """Initialize and reuse the local PaddleOCR engine."""
 

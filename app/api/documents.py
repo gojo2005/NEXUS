@@ -64,9 +64,12 @@ async def upload_document(
 
     try:
 
-        # Reuse Starlette's spooled upload instead of retaining a second PDF
-        # in memory throughout parsing, OCR and embedding.
-        if file.size is not None and file.size > maximum_size:
+        # Read only up to the permitted size plus one byte
+        content = await file.read(
+            maximum_size + 1
+        )
+
+        if len(content) > maximum_size:
 
             raise HTTPException(
                 status_code=413,
@@ -77,7 +80,7 @@ async def upload_document(
 
         result = await asyncio.to_thread(
             service.upload,
-            content=file.file,
+            content=content,
             filename=file.filename or "document.pdf",
             workspace_id=workspace_id,
             enable_ocr=enable_ocr,

@@ -6,32 +6,26 @@ import streamlit as st
 
 from frontend.api_client import API
 from frontend.components import api, confirm, heading, metrics, read, refresh
-from frontend.config import BACKEND, REQUIRE_TOKEN, base_url
+from frontend.config import BACKEND, base_url
 from frontend.sse_client import APIError
 
 
 heading("Settings", "Manage connectivity and cached research for this installation.", "System")
 state = st.session_state
-if REQUIRE_TOKEN:
-    st.info("All authorized users share this installation and its workspaces.")
-    if st.button("Disconnect", disabled=bool(state.run and state.run.active)):
-        state.clear()
-        st.rerun()
-else:
-    st.info("Use a trusted local backend.")
+st.info("NEXUS runs locally without production authentication. Use a trusted backend.")
 with st.container(border=True):
     st.markdown("#### Backend connection")
     with st.form("connection"):
-        value = st.text_input("Backend URL", state.backend, disabled=REQUIRE_TOKEN,
+        value = st.text_input("Backend URL", state.backend,
                               help="Use a local address or configure NEXUS_API_URL before launch.")
         test = st.form_submit_button("Test and connect", type="primary",
                                      disabled=bool(state.run and state.run.active))
     if test:
         try:
             address = base_url(value)
-            if address != BACKEND.rstrip("/") and (REQUIRE_TOKEN or urlsplit(address).hostname not in {
+            if address != BACKEND.rstrip("/") and urlsplit(address).hostname not in {
                 "localhost", "127.0.0.1", "::1"
-            }):
+            }:
                 raise ValueError("Set NEXUS_API_URL before launch to trust a remote backend.")
             if API(address).health().get("status") != "healthy":
                 raise APIError("Backend health check failed.")
