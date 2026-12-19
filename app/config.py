@@ -35,6 +35,8 @@ class Settings(BaseSettings):
     # API Configuration
     # ==============================
 
+    RENDER: bool = False
+    NEXUS_API_TOKEN: SecretStr = SecretStr("")
     API_HOST: str = "127.0.0.1"
     API_PORT: int = Field(default=8000, ge=1, le=65535)
 
@@ -75,6 +77,8 @@ class Settings(BaseSettings):
     # Embedding Configuration
     # ==============================
 
+    EMBEDDING_BATCH_SIZE: int = Field(default=8, gt=0)
+    RERANK_BATCH_SIZE: int = Field(default=2, gt=0)
     EMBEDDING_MODEL: str = "BAAI/bge-small-en-v1.5"
     RERANKER_MODEL: str = "BAAI/bge-reranker-base"
 
@@ -141,6 +145,7 @@ class Settings(BaseSettings):
         env_file=BASE_DIR / ".env",
         env_file_encoding="utf-8",
         case_sensitive=True,
+        hide_input_in_errors=True,
         extra="ignore"
     )
 

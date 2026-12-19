@@ -3,6 +3,7 @@ venv/
 .venv/
 
 # API keys and environment variables
+.streamlit/secrets.toml
 .env
 .env.*
 !.env.example

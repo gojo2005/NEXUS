@@ -18,7 +18,7 @@ RUN_STATUSES = ("completed", "partial", "failed", "running", "pending")
 
 
 def api() -> API:
-    return API(st.session_state.backend)
+    return API(st.session_state.backend, st.session_state.get("access_token", ""))
 
 
 def read(operation, *args, **kwargs):

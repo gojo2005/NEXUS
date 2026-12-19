@@ -5,10 +5,13 @@ It converts documents and search queries into normalized vectors
 using BGE for semantic similarity search and dense retrieval.
 """
 
-from functools import lru_cache
+from app.utils.lazy import shared_resource
 from threading import Lock
 
-from sentence_transformers import SentenceTransformer
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from sentence_transformers import SentenceTransformer
 
 from app.config import settings
 from app.utils.logger import get_logger
@@ -25,14 +28,16 @@ QUERY_PREFIX = (
 )
 
 
-@lru_cache(maxsize=1)
-def get_embedding_model() -> SentenceTransformer:
+@shared_resource
+def get_embedding_model() -> "SentenceTransformer":
     """Load and cache the BGE embedding model."""
 
     logger.info(
         "Loading embedding model: %s",
         settings.EMBEDDING_MODEL
     )
+
+    from sentence_transformers import SentenceTransformer
 
     model = SentenceTransformer(
         settings.EMBEDDING_MODEL,
@@ -79,7 +84,7 @@ def embed_documents(
 
         embeddings = model.encode(
             texts,
-            batch_size=32,
+            batch_size=settings.EMBEDDING_BATCH_SIZE,
             normalize_embeddings=True,
             show_progress_bar=False,
             convert_to_numpy=True

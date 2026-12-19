@@ -5,7 +5,7 @@ It stores document embeddings and metadata, performs similarity
 search, and isolates document retrieval by research workspace.
 """
 
-from functools import lru_cache
+from app.utils.lazy import shared_resource
 from uuid import uuid4
 
 from qdrant_client import QdrantClient
@@ -23,7 +23,7 @@ from app.utils.logger import get_logger
 logger = get_logger(__name__)
 
 
-@lru_cache(maxsize=1)
+@shared_resource
 def get_qdrant_client() -> QdrantClient:
     """Create a reusable local Qdrant client."""
 
@@ -37,7 +37,7 @@ def get_qdrant_client() -> QdrantClient:
     )
 
 
-@lru_cache(maxsize=1)
+@shared_resource
 def initialize_collection() -> bool:
     """Create the document collection if it does not exist."""
 
@@ -120,55 +120,25 @@ def add_documents(
 
     workspace_filter(workspace_id)
 
-    texts = [
-        document["text"]
-        for document in documents
-    ]
-
-    embeddings = embed_documents(texts)
-
     initialize_collection()
-
     client = get_qdrant_client()
-
-    points = []
     point_ids = []
+    # The ingestion pipeline rolls back this document if any upsert fails.
+    for start in range(0, len(documents), 64):
+        batch = documents[start:start + 64]
+        vectors = embed_documents([doc["text"] for doc in batch])
+        points = []
+        for doc, vector in zip(batch, vectors, strict=True):
+            uid = str(uuid4())
+            points.append(models.PointStruct(
+                id=uid, vector=vector,
+                payload={**doc, "chunk_id": uid, "workspace_id": workspace_id}
+            ))
+            point_ids.append(uid)
+        client.upsert(collection_name=settings.QDRANT_COLLECTION, points=points, wait=True)
+        del points, vectors
 
-    for document, embedding in zip(
-        documents,
-        embeddings,
-        strict=True
-    ):
-
-        point_id = str(uuid4())
-
-        payload = {
-            **document,
-            "chunk_id": point_id,
-            "workspace_id": workspace_id
-        }
-
-        points.append(
-            models.PointStruct(
-                id=point_id,
-                vector=embedding,
-                payload=payload
-            )
-        )
-
-        point_ids.append(point_id)
-
-    client.upsert(
-        collection_name=settings.QDRANT_COLLECTION,
-        points=points,
-        wait=True
-    )
-
-    logger.info(
-        "Stored %s document chunks",
-        len(points)
-    )
-
+    logger.info("Stored %s document chunks", len(point_ids))
     return point_ids
 
 
@@ -181,10 +151,15 @@ def search_vectors(
 
     query_filter = workspace_filter(workspace_id)
 
-    initialize_collection()
-
     client = get_qdrant_client()
+    if not client.collection_exists(settings.QDRANT_COLLECTION):
+        return []
+    if not client.count(
+        collection_name=settings.QDRANT_COLLECTION, count_filter=query_filter
+    ).count:
+        return []
 
+    initialize_collection()
     query_vector = embed_query(query)
 
     limit = (
@@ -222,9 +197,9 @@ def get_workspace_documents(
 
     query_filter = workspace_filter(workspace_id)
 
-    initialize_collection()
-
     client = get_qdrant_client()
+    if not client.collection_exists(settings.QDRANT_COLLECTION):
+        return []
 
     documents = []
     offset = None
@@ -261,9 +236,9 @@ def delete_document(
 ) -> None:
     """Delete all chunks associated with a specific document."""
 
-    initialize_collection()
-
     client = get_qdrant_client()
+    if not client.collection_exists(settings.QDRANT_COLLECTION):
+        return
 
     query_filter = workspace_filter(workspace_id)
 
@@ -290,9 +265,9 @@ def delete_workspace_vectors(
 ) -> None:
     """Delete all vector records belonging to a workspace."""
 
-    initialize_collection()
-
     client = get_qdrant_client()
+    if not client.collection_exists(settings.QDRANT_COLLECTION):
+        return
 
     client.delete(
         collection_name=settings.QDRANT_COLLECTION,

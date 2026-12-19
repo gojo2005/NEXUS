@@ -5,7 +5,7 @@ from urllib.parse import quote
 
 import httpx
 
-from frontend.config import PROCESS_TIMEOUT, STREAM_TIMEOUT, TIMEOUT, base_url
+from frontend.config import BACKEND, REMOTE, PROCESS_TIMEOUT, STREAM_TIMEOUT, TIMEOUT, base_url
 from frontend.sse_client import APIError, parse_events
 
 
@@ -19,6 +19,10 @@ def check(response: httpx.Response) -> None:
     if response.is_success:
         return
     messages = {
+        401: "Access denied. Check your NEXUS access token.",
+        502: "Backend starting or unavailable. Wait a minute and check history before retrying.",
+        503: "Backend unavailable. Wait a minute and check history before retrying.",
+        504: "Backend timed out. Check history before resubmitting.",
         400: "Check the file type and request values.",
         404: "Record not found. Refresh the list to see available records.",
         409: "Action unavailable. Check the run status or remove workspace documents first.",
@@ -30,13 +34,20 @@ def check(response: httpx.Response) -> None:
 
 
 class API:
-    def __init__(self, url: str):
+    def __init__(self, url: str, token: str = ""):
         self.url = base_url(url)
+        self.headers = {}
+        if token:
+            if self.url != base_url(BACKEND) or (REMOTE and not self.url.startswith("https://")):
+                raise APIError("Access requires the configured secure backend.")
+            if not token.isascii() or not token.isprintable():
+                raise APIError("Invalid access token.")
+            self.headers["Authorization"] = f"Bearer {token}"
 
     def _request(self, method, path, *, binary=False, timeout=TIMEOUT, **kwargs):
         try:
             response = httpx.request(
-                method, self.url + path, timeout=timeout, trust_env=False, **kwargs
+                method, self.url + path, timeout=timeout, headers=self.headers, trust_env=False, **kwargs
             )
             check(response)
             if binary:
@@ -51,7 +62,7 @@ class API:
             raise APIError("The backend returned an unreadable response.") from None
 
     def health(self):
-        return self._request("GET", "/health", timeout=3)
+        return self._request("GET", "/health", timeout=TIMEOUT if REMOTE else 3)
 
     def research(self, payload):
         return self._request("POST", "/research", json=payload, timeout=PROCESS_TIMEOUT)
@@ -60,7 +71,7 @@ class API:
         try:
             with httpx.stream(
                 "POST", self.url + "/research/stream", json=payload, trust_env=False,
-                timeout=STREAM_TIMEOUT, headers={"Accept": "text/event-stream"}
+                timeout=STREAM_TIMEOUT, headers={**self.headers, "Accept": "text/event-stream"}
             ) as response:
                 check(response)
                 if not response.headers.get("content-type", "").startswith("text/event-stream"):

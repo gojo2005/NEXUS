@@ -7,7 +7,10 @@ all specialized agents can access configured AI models.
 from functools import lru_cache
 
 from langchain_groq import ChatGroq
-from langchain_google_genai import ChatGoogleGenerativeAI
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from langchain_google_genai import ChatGoogleGenerativeAI
 
 from app.config import settings
 
@@ -33,7 +36,7 @@ def get_text_llm() -> ChatGroq:
     )
 
 
-def get_vision_llm() -> ChatGroq | ChatGoogleGenerativeAI:
+def get_vision_llm() -> "ChatGroq | ChatGoogleGenerativeAI":
     """Select the configured vision client independently of text generation."""
     if settings.VISION_PROVIDER == "gemini":
         return get_gemini_llm()
@@ -56,7 +59,7 @@ def _groq_vision(model: str) -> ChatGroq:
 
 
 @lru_cache(maxsize=1)
-def get_gemini_llm() -> ChatGoogleGenerativeAI:
+def get_gemini_llm() -> "ChatGoogleGenerativeAI":
     """Create and return the Gemini multimodal LLM."""
 
     api_key = settings.GOOGLE_API_KEY.get_secret_value()
@@ -68,6 +71,8 @@ def get_gemini_llm() -> ChatGoogleGenerativeAI:
 
     # Gemini 3.5 Flash-Lite uses fixed sampling defaults.
     # Therefore, we do not specify a custom temperature.
+
+    from langchain_google_genai import ChatGoogleGenerativeAI
 
     return ChatGoogleGenerativeAI(
         model=settings.GEMINI_MODEL,

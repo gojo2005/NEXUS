@@ -7,6 +7,7 @@ graph state updates while maintaining SQLite checkpoints.
 from collections.abc import AsyncIterator
 from contextlib import aclosing
 
+from app.config import settings
 from app.graph.workflow import build_research_graph
 
 from app.graph.checkpoint import (
@@ -33,7 +34,7 @@ async def stream_research_graph(
 
     config = create_thread_config(
         research_id=research_id,
-        max_concurrency=4,
+        max_concurrency=settings.MAX_CONCURRENT_AGENTS,
         recursion_limit=20
     )
 
